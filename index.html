@@ -1,8 +1,8 @@
 <style>
     :root {
         color-scheme: dark;
-        --accent-a: 84, 226, 255;
-        --accent-b: 160, 88, 255;
+        --accent-a: 180, 180, 190;
+        --accent-b: 255, 196, 120;
         --glass-border: rgba(184, 220, 255, 0.18);
         --muted: rgba(220, 235, 255, 0.62);
     }
@@ -174,6 +174,8 @@
         bottom: 18px;
         z-index: 5;
         display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
         align-items: center;
         gap: 7px;
         width: max-content;
@@ -185,16 +187,16 @@
 
     #planet-ui button {
         appearance: none;
-        min-width: 96px;
+        min-width: 82px;
         height: 40px;
-        padding: 0 13px;
+        padding: 0 12px;
         border: 1px solid rgba(200, 225, 255, 0.13);
         border-radius: 11px;
         outline: none;
         color: rgba(226, 238, 255, 0.63);
         background: rgba(255, 255, 255, 0.035);
         font: 560 11px/1 Inter, ui-sans-serif, system-ui, sans-serif;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.05em;
         cursor: pointer;
         transition:
             color 180ms ease,
@@ -290,7 +292,7 @@
     @media (max-width: 760px) {
         #planet-copy {
             left: 18px;
-            bottom: 126px;
+            bottom: 150px;
         }
 
         #planet-name {
@@ -305,13 +307,15 @@
         #planet-ui {
             bottom: 12px;
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             width: calc(100vw - 24px);
         }
 
         #planet-ui button {
             min-width: 0;
             height: 38px;
+            padding: 0 6px;
+            font-size: 10px;
         }
 
         #auto-control {
@@ -334,6 +338,7 @@
             right: 12px;
             bottom: 12px;
             transform: none;
+            max-width: 220px;
         }
     }
 </style>
@@ -352,8 +357,8 @@
 <div id="brand">
     <span id="brand-mark"></span>
     <div id="brand-copy">
-        <span id="brand-title">Celestial Transmutation</span>
-        <span id="brand-subtitle">Realtime phase-surge synthesis</span>
+        <span id="brand-title">Solar System</span>
+        <span id="brand-subtitle">Realtime planetary tour</span>
     </div>
 </div>
 
@@ -364,21 +369,25 @@
 </label>
 
 <section id="planet-copy" aria-live="polite">
-    <div id="planet-kicker">Oceanic dreamworld</div>
-    <h1 id="planet-name">Aethera</h1>
+    <div id="planet-kicker">Scorched innermost world</div>
+    <h1 id="planet-name">Mercury</h1>
     <p id="planet-description">
-        A luminous water planet whose equatorial currents fold into violet auroras and suspended atmospheric rivers.
+        A small, cratered rock closest to the Sun, swinging between blistering days and frozen nights with barely any atmosphere to soften the extremes.
     </p>
     <div id="transition-meter" aria-hidden="true">
         <div id="transition-meter-fill"></div>
     </div>
 </section>
 
-<nav id="planet-ui" class="glass-panel" aria-label="Conceptual planets">
-    <button type="button" class="is-active" data-planet="0" aria-pressed="true">Aethera</button>
-    <button type="button" data-planet="1" aria-pressed="false">Pyra</button>
-    <button type="button" data-planet="2" aria-pressed="false">Orison</button>
-    <button type="button" data-planet="3" aria-pressed="false">Vesper</button>
+<nav id="planet-ui" class="glass-panel" aria-label="Solar system planets">
+    <button type="button" class="is-active" data-planet="0" aria-pressed="true">Mercury</button>
+    <button type="button" data-planet="1" aria-pressed="false">Venus</button>
+    <button type="button" data-planet="2" aria-pressed="false">Earth</button>
+    <button type="button" data-planet="3" aria-pressed="false">Mars</button>
+    <button type="button" data-planet="4" aria-pressed="false">Jupiter</button>
+    <button type="button" data-planet="5" aria-pressed="false">Saturn</button>
+    <button type="button" data-planet="6" aria-pressed="false">Uranus</button>
+    <button type="button" data-planet="7" aria-pressed="false">Neptune</button>
 </nav>
 
 <script type="module">
@@ -391,32 +400,60 @@
 
     const PLANETS = [
         {
-            name: 'Aethera',
-            kicker: 'Oceanic dreamworld',
-            description: 'A luminous water planet whose equatorial currents fold into violet auroras and suspended atmospheric rivers.',
-            accentA: '84, 226, 255',
-            accentB: '160, 88, 255'
+            name: 'Mercury',
+            kicker: 'Scorched innermost world',
+            description: 'A small, cratered rock closest to the Sun, swinging between blistering days and frozen nights with barely any atmosphere to soften the extremes.',
+            accentA: '180, 180, 190',
+            accentB: '255, 196, 120'
         },
         {
-            name: 'Pyra',
-            kicker: 'Living furnace world',
-            description: 'A carbon-black planet split by molten tectonic calligraphy, with incandescent matter breathing through every fracture.',
-            accentA: '255, 132, 44',
-            accentB: '255, 45, 86'
+            name: 'Venus',
+            kicker: 'Runaway greenhouse world',
+            description: 'Earth\u2019s near-twin in size, shrouded in thick sulfuric clouds and crushing pressure, with surface temperatures hot enough to melt lead.',
+            accentA: '255, 214, 140',
+            accentB: '255, 140, 80'
         },
         {
-            name: 'Orison',
-            kicker: 'Sacred ring architecture',
-            description: 'A pearl-and-teal giant encircled by a vast luminous archive: billions of particles arranged like celestial sheet music.',
-            accentA: '255, 220, 142',
-            accentB: '74, 232, 210'
+            name: 'Earth',
+            kicker: 'The pale blue dot',
+            description: 'Our home world, three-quarters ocean beneath swirling white clouds, its shifting continents the only known home for life.',
+            accentA: '80, 170, 255',
+            accentB: '60, 220, 140'
         },
         {
-            name: 'Vesper',
-            kicker: 'Crystalline night engine',
-            description: 'A faceted violet world that stores starlight inside geometric continents and releases it through cyan polar seams.',
-            accentA: '177, 116, 255',
-            accentB: '76, 230, 255'
+            name: 'Mars',
+            kicker: 'The rust-red desert world',
+            description: 'A cold, dusty planet marked by ancient canyons and towering volcanoes, its iron-rich soil giving it an unmistakable red hue.',
+            accentA: '255, 110, 70',
+            accentB: '255, 190, 90'
+        },
+        {
+            name: 'Jupiter',
+            kicker: 'Giant of the solar system',
+            description: 'The largest planet by far, a churning ball of hydrogen and helium banded by storms, including the centuries-old Great Red Spot.',
+            accentA: '255, 190, 120',
+            accentB: '200, 110, 60'
+        },
+        {
+            name: 'Saturn',
+            kicker: 'The ringed jewel',
+            description: 'A vast gas giant famous for its dazzling ring system, built from countless particles of ice and rock orbiting in delicate lanes.',
+            accentA: '230, 200, 140',
+            accentB: '160, 140, 90'
+        },
+        {
+            name: 'Uranus',
+            kicker: 'The tilted ice giant',
+            description: 'A pale cyan world that rolls around the Sun almost on its side, its icy interior wrapped in a calm, nearly featureless atmosphere.',
+            accentA: '120, 220, 230',
+            accentB: '80, 180, 200'
+        },
+        {
+            name: 'Neptune',
+            kicker: 'The windswept outer giant',
+            description: 'The most distant planet, a deep blue world lashed by the fastest winds in the solar system and marked by dark, drifting storms.',
+            accentA: '70, 110, 255',
+            accentB: '140, 90, 255'
         }
     ];
 
@@ -739,84 +776,85 @@
             return 1.0 - step(0.5, abs(preset - expected));
         }
 
-        vec3 aetheraPosition(vec3 seed, vec4 randomData, float time) {
+        vec3 mercuryPosition(vec3 seed, vec4 randomData, float time) {
             vec3 direction = safeNormalize(seed);
-            float latitude = asin(clamp(direction.y, -1.0, 1.0));
-            float continent = snoise(direction * 2.45 + vec3(0.0, time * 0.018, 0.0));
-            float currentNoise = snoise(
-                direction * 4.2
-                + vec3(time * 0.045, -time * 0.018, time * 0.032)
-            );
-            float current = sin(
-                latitude * 10.5
-                + dot(direction, safeNormalize(vec3(0.74, 0.11, 0.66))) * 5.4
-                + currentNoise * 1.35
-                - time * 0.18
-            );
-            float radius = 2.08 + continent * 0.072 + current * 0.026;
-            vec3 p = direction * radius;
-            p.y *= 0.975;
-            p.xz = rotate2D(sin(latitude * 3.0 + time * 0.08) * 0.018) * p.xz;
-            return p;
-        }
-
-        vec3 pyraPosition(vec3 seed, vec4 randomData, float time) {
-            vec3 direction = safeNormalize(seed);
-            float terrain = snoise(direction * 3.4 + vec3(time * 0.012, 0.0, 0.0));
-            float secondary = snoise(direction * 8.0 - vec3(0.0, time * 0.024, 0.0));
-            float moltenLift = pow(max(secondary * 0.5 + 0.5, 0.0), 8.0);
-            float radius = 2.08 + terrain * 0.125 + moltenLift * 0.090;
+            float largeScale = snoise(direction * 2.6);
+            float craters = snoise(direction * 9.0);
+            float craterPits = pow(max(0.0, -craters), 3.0);
+            float fineRough = snoise(direction * 22.0) * 0.008;
+            float radius = 2.02 + largeScale * 0.05 - craterPits * 0.045 + fineRough;
             return direction * radius;
         }
 
-        vec3 orisonBodyPosition(vec3 seed, vec4 randomData, float time) {
+        vec3 venusPosition(vec3 seed, vec4 randomData, float time) {
+            vec3 direction = safeNormalize(seed);
+            float swirl = snoise(direction * 2.0 + vec3(time * 0.015, 0.0, 0.0));
+            float radius = 2.06 + swirl * 0.02;
+            return direction * radius;
+        }
+
+        vec3 earthPosition(vec3 seed, vec4 randomData, float time) {
+            vec3 direction = safeNormalize(seed);
+            float continent = snoise(direction * 2.3);
+            float detail = snoise(direction * 6.0);
+            float landMask = smoothstep(-0.05, 0.15, continent + detail * 0.15);
+            float radius = 2.05 + landMask * 0.028 + continent * 0.012;
+            return direction * radius;
+        }
+
+        vec3 marsPosition(vec3 seed, vec4 randomData, float time) {
+            vec3 direction = safeNormalize(seed);
+            float terrain = snoise(direction * 3.0);
+            float canyon = snoise(direction * 7.0);
+            float bulge = pow(max(0.0, snoise(direction * 1.6)), 5.0) * 0.12;
+            float radius = 2.03 + terrain * 0.05 + canyon * 0.02 + bulge;
+            return direction * radius;
+        }
+
+        vec3 jupiterPosition(vec3 seed, vec4 randomData, float time) {
             vec3 direction = safeNormalize(seed);
             float latitude = asin(clamp(direction.y, -1.0, 1.0));
-            float bandNoise = snoise(
-                direction * vec3(2.2, 5.8, 2.2)
-                + vec3(time * 0.018, -time * 0.012, time * 0.014)
-            );
-            float band = sin(latitude * 18.0 + bandNoise * 1.8 + time * 0.06);
-            float storm = snoise(
-                direction * 4.15
-                + vec3(-time * 0.021, time * 0.013, time * 0.026)
-            );
-            float radius = 2.07 + band * 0.020 + storm * 0.038;
-            vec3 p = direction * radius;
-            p.y *= 0.945;
-            return p;
+            float turbulence = snoise(direction * 4.0 + vec3(time * 0.03, 0.0, 0.0));
+            float band = sin(latitude * 20.0 + turbulence * 1.4);
+            float radius = 2.10 + band * 0.012;
+            return direction * radius;
         }
 
-        vec3 orisonRingPosition(vec3 seed, vec4 randomData, float time) {
-            float radius = mix(2.18, 3.62, pow(randomData.x, 0.74));
-            float angle = randomData.y * TWO_PI + time * (0.018 + randomData.w * 0.012);
-            float lane = floor(randomData.z * 11.0) / 11.0;
-            float gap = 0.92 + 0.08 * sin(lane * 71.0 + randomData.w * 16.0);
-            radius *= gap;
-            float vertical = (randomData.z - 0.5) * 0.115;
-            vertical += snoise(vec3(cos(angle) * 2.1, sin(angle) * 2.1, radius * 1.7)) * 0.035;
-            vec3 p = vec3(cos(angle) * radius, vertical, sin(angle) * radius);
-            p = rotateZ3(0.34) * rotateX3(0.20) * p;
-            return p;
-        }
-
-        vec3 vesperPosition(vec3 seed, vec4 randomData, float time) {
+        vec3 saturnBodyPosition(vec3 seed, vec4 randomData, float time) {
             vec3 direction = safeNormalize(seed);
-            vec3 stepped = floor(direction * 7.0 + 0.5) / 7.0;
-            vec3 facetedDirection = safeNormalize(mix(direction, stepped, 0.68));
-            float cell = snoise(facetedDirection * 4.8);
-            vec3 axisA = safeNormalize(vec3(0.82, 0.31, 0.48));
-            vec3 axisB = safeNormalize(vec3(-0.24, 0.91, 0.34));
-            vec3 axisC = safeNormalize(vec3(0.41, -0.17, 0.90));
-            float lattice =
-                sin(dot(facetedDirection, axisA) * 18.0)
-                * sin(dot(facetedDirection, axisB) * 16.0)
-                * sin(dot(facetedDirection, axisC) * 14.0);
-            float seam = pow(abs(lattice), 5.5);
-            float radius = 2.06 + cell * 0.145 + seam * 0.070;
-            vec3 p = facetedDirection * radius;
-            p.y *= 1.018;
+            float latitude = asin(clamp(direction.y, -1.0, 1.0));
+            float turbulence = snoise(direction * 3.2 + vec3(time * 0.02, 0.0, 0.0));
+            float band = sin(latitude * 16.0 + turbulence * 1.0);
+            float radius = 2.02 + band * 0.010;
+            return direction * radius;
+        }
+
+        vec3 saturnRingPosition(vec3 seed, vec4 randomData, float time) {
+            float radius = mix(2.15, 3.55, pow(randomData.x, 0.74));
+            float angle = randomData.y * TWO_PI + time * (0.02 + randomData.w * 0.01);
+            float lane = floor(randomData.z * 9.0) / 9.0;
+            float gap = 0.94 + 0.06 * sin(lane * 63.0 + randomData.w * 14.0);
+            radius *= gap;
+            float vertical = (randomData.z - 0.5) * 0.05;
+            vec3 p = vec3(cos(angle) * radius, vertical, sin(angle) * radius);
+            p = rotateZ3(0.30) * rotateX3(0.47) * p;
             return p;
+        }
+
+        vec3 uranusPosition(vec3 seed, vec4 randomData, float time) {
+            vec3 direction = safeNormalize(seed);
+            float subtle = snoise(direction * 2.5 + vec3(0.0, time * 0.01, 0.0));
+            float radius = 2.04 + subtle * 0.01;
+            return direction * radius;
+        }
+
+        vec3 neptunePosition(vec3 seed, vec4 randomData, float time) {
+            vec3 direction = safeNormalize(seed);
+            float latitude = asin(clamp(direction.y, -1.0, 1.0));
+            float turbulence = snoise(direction * 4.5 - vec3(time * 0.025, 0.0, 0.0));
+            float band = sin(latitude * 14.0 + turbulence * 1.1);
+            float radius = 2.06 + band * 0.015;
+            return direction * radius;
         }
 
         vec3 planetPosition(
@@ -826,127 +864,159 @@
             float kind,
             float time
         ) {
-            if (preset < 0.5) return aetheraPosition(seed, randomData, time);
-            if (preset < 1.5) return pyraPosition(seed, randomData, time);
-            if (preset < 2.5) {
+            if (preset < 0.5) return mercuryPosition(seed, randomData, time);
+            if (preset < 1.5) return venusPosition(seed, randomData, time);
+            if (preset < 2.5) return earthPosition(seed, randomData, time);
+            if (preset < 3.5) return marsPosition(seed, randomData, time);
+            if (preset < 4.5) return jupiterPosition(seed, randomData, time);
+            if (preset < 5.5) {
                 return kind > 0.5
-                    ? orisonRingPosition(seed, randomData, time)
-                    : orisonBodyPosition(seed, randomData, time);
+                    ? saturnRingPosition(seed, randomData, time)
+                    : saturnBodyPosition(seed, randomData, time);
             }
-            return vesperPosition(seed, randomData, time);
+            if (preset < 6.5) return uranusPosition(seed, randomData, time);
+            return neptunePosition(seed, randomData, time);
         }
 
-        vec3 aetheraColor(vec3 p, vec3 seed, vec4 randomData, float time) {
+        vec3 mercuryColor(vec3 p, vec3 seed, vec4 randomData, float time) {
+            vec3 direction = safeNormalize(seed);
+            float largeScale = snoise(direction * 2.6);
+            float craters = snoise(direction * 9.0);
+            float fine = snoise(direction * 20.0);
+            vec3 dark = vec3(0.10, 0.09, 0.085);
+            vec3 mid = vec3(0.36, 0.33, 0.30);
+            vec3 light = vec3(0.56, 0.52, 0.47);
+            vec3 color = mix(dark, mid, largeScale * 0.5 + 0.5);
+            color = mix(color, light, smoothstep(0.2, 0.7, fine) * 0.4);
+            color *= 1.0 - smoothstep(0.3, 0.85, -craters) * 0.35;
+            return limitLuminance(color, 0.92);
+        }
+
+        vec3 venusColor(vec3 p, vec3 seed, vec4 randomData, float time) {
+            vec3 direction = safeNormalize(seed);
+            float swirl = snoise(direction * 2.0 + vec3(time * 0.015, 0.0, 0.0));
+            float fine = snoise(direction * 5.5 - vec3(0.0, time * 0.02, 0.0));
+            vec3 base = vec3(0.86, 0.75, 0.46);
+            vec3 haze = vec3(0.97, 0.91, 0.68);
+            vec3 shadow = vec3(0.62, 0.48, 0.22);
+            vec3 color = mix(shadow, base, swirl * 0.5 + 0.5);
+            color = mix(color, haze, smoothstep(0.1, 0.8, fine) * 0.5);
+            return limitLuminance(color, 1.10);
+        }
+
+        vec3 earthColor(vec3 p, vec3 seed, vec4 randomData, float time) {
+            vec3 direction = safeNormalize(seed);
+            float continent = snoise(direction * 2.3);
+            float detail = snoise(direction * 6.0);
+            float landMask = smoothstep(-0.05, 0.15, continent + detail * 0.15);
+            float cloudNoise = snoise(
+                direction * 5.0 + vec3(time * 0.03, -time * 0.015, time * 0.02)
+            );
+            float clouds = smoothstep(0.35, 0.75, cloudNoise);
+            float polar = smoothstep(0.72, 0.95, abs(direction.y));
+
+            vec3 deepOcean = vec3(0.010, 0.05, 0.22);
+            vec3 shallowOcean = vec3(0.02, 0.28, 0.55);
+            vec3 plains = vec3(0.16, 0.36, 0.10);
+            vec3 desert = vec3(0.55, 0.44, 0.22);
+            vec3 mountains = vec3(0.32, 0.26, 0.19);
+            vec3 ice = vec3(0.85, 0.90, 0.95);
+
+            vec3 ocean = mix(deepOcean, shallowOcean, smoothstep(-0.4, 0.2, continent));
+            vec3 land = mix(plains, desert, smoothstep(-0.1, 0.4, detail));
+            land = mix(land, mountains, smoothstep(0.35, 0.7, detail));
+            vec3 color = mix(ocean, land, landMask);
+            color = mix(color, ice, polar * 0.85);
+            color = mix(color, vec3(0.95, 0.96, 0.98), clouds * 0.55);
+            return limitLuminance(color, 1.15);
+        }
+
+        vec3 marsColor(vec3 p, vec3 seed, vec4 randomData, float time) {
+            vec3 direction = safeNormalize(seed);
+            float terrain = snoise(direction * 3.0);
+            float canyon = snoise(direction * 7.0);
+            float polar = smoothstep(0.80, 0.97, abs(direction.y));
+            vec3 rust = vec3(0.62, 0.27, 0.12);
+            vec3 darkBasalt = vec3(0.28, 0.13, 0.08);
+            vec3 dust = vec3(0.78, 0.46, 0.24);
+            vec3 ice = vec3(0.88, 0.90, 0.92);
+            vec3 color = mix(darkBasalt, rust, terrain * 0.5 + 0.5);
+            color = mix(color, dust, smoothstep(0.1, 0.6, canyon) * 0.4);
+            color = mix(color, ice, polar);
+            return limitLuminance(color, 1.05);
+        }
+
+        vec3 jupiterColor(vec3 p, vec3 seed, vec4 randomData, float time) {
             vec3 direction = safeNormalize(seed);
             float latitude = asin(clamp(direction.y, -1.0, 1.0));
-            float current = snoise(
-                direction * 3.65
-                + vec3(-time * 0.055, time * 0.025, time * 0.04)
-            );
-            float ribbonNoise = snoise(
-                direction * 6.8
-                + vec3(time * 0.025, -time * 0.06, time * 0.015)
-            );
-            float auroraWave = sin(
-                latitude * 8.2
-                + dot(direction, safeNormalize(vec3(0.71, -0.08, 0.70))) * 7.1
-                + ribbonNoise * 1.8
-                - time * 0.35
-            );
-            float aurora = pow(max(0.0, auroraWave), 5.0);
-            float polar = smoothstep(0.48, 0.93, abs(direction.y));
-            vec3 abyss = vec3(0.004, 0.028, 0.13);
-            vec3 ocean = vec3(0.012, 0.34, 0.78);
-            vec3 cyan = vec3(0.05, 0.95, 1.25);
-            vec3 violet = vec3(0.58, 0.08, 1.05);
-            vec3 color = mix(abyss, ocean, current * 0.5 + 0.5);
-            color = mix(color, cyan, smoothstep(0.22, 0.80, current) * 0.55);
-            color += mix(cyan, violet, polar) * aurora * (0.28 + polar * 0.62);
-            color += vec3(0.08, 0.28, 0.52) * pow(max(0.0, snoise(direction * 9.0)), 5.0);
-            return limitLuminance(color, 1.38);
+            float turbulence = snoise(direction * 4.0 + vec3(time * 0.03, 0.0, 0.0));
+            float fineSwirl = snoise(direction * 9.0 - vec3(time * 0.05, 0.0, 0.0));
+            float band = sin(latitude * 20.0 + turbulence * 1.4);
+
+            vec3 spotCenter = safeNormalize(vec3(0.55, -0.15, 0.75));
+            float spotDist = distance(direction, spotCenter);
+            float spot = smoothstep(0.34, 0.0, spotDist);
+
+            vec3 cream = vec3(0.86, 0.74, 0.55);
+            vec3 rust = vec3(0.62, 0.34, 0.18);
+            vec3 white = vec3(0.92, 0.87, 0.78);
+            vec3 spotColor = vec3(0.78, 0.30, 0.18);
+
+            vec3 color = mix(rust, cream, band * 0.5 + 0.5);
+            color = mix(color, white, smoothstep(0.2, 0.7, fineSwirl) * 0.3);
+            color = mix(color, spotColor, spot * 0.85);
+            return limitLuminance(color, 1.25);
         }
 
-        vec3 pyraColor(vec3 p, vec3 seed, vec4 randomData, float time) {
-            vec3 direction = safeNormalize(seed);
-            float crust = snoise(direction * 3.2 + vec3(time * 0.018, 0.0, 0.0));
-            float detail = abs(snoise(direction * 9.5 - vec3(0.0, time * 0.05, 0.0)));
-            float crack = 1.0 - smoothstep(0.035, 0.18, detail);
-            crack *= smoothstep(-0.32, 0.5, crust);
-            float ember = pow(max(0.0, snoise(direction * 17.0 + time * 0.08)), 7.0);
-            vec3 charcoal = mix(vec3(0.012, 0.006, 0.012), vec3(0.18, 0.028, 0.018), crust * 0.5 + 0.5);
-            vec3 molten = mix(vec3(1.45, 0.035, 0.002), vec3(1.55, 0.72, 0.055), crack);
-            vec3 color = charcoal;
-            color += molten * crack * 1.58;
-            color += vec3(1.35, 0.23, 0.025) * ember * 0.72;
-            return limitLuminance(color, 1.70);
-        }
-
-        vec3 orisonColor(vec3 p, vec3 seed, vec4 randomData, float kind, float time) {
-            if (kind > 0.5) {
-                float ringRadius = length(p.xz);
-                float lane = sin(ringRadius * 27.0 + randomData.w * 7.0);
-                float dust = snoise(vec3(
-                    cos(randomData.y * TWO_PI) * 2.2,
-                    sin(randomData.y * TWO_PI) * 2.2,
-                    ringRadius * 3.7
-                ));
-                vec3 antiqueGold = vec3(0.95, 0.52, 0.12);
-                vec3 mineralTeal = vec3(0.05, 0.76, 0.66);
-                vec3 duskViolet = vec3(0.33, 0.08, 0.55);
-                vec3 color = mix(antiqueGold, mineralTeal, lane * 0.5 + 0.5);
-                color = mix(color, duskViolet, smoothstep(0.50, 0.88, dust) * 0.42);
-                return limitLuminance(color, 1.12);
-            }
-
+        vec3 saturnBodyColor(vec3 p, vec3 seed, vec4 randomData, float time) {
             vec3 direction = safeNormalize(seed);
             float latitude = asin(clamp(direction.y, -1.0, 1.0));
-            float latitudeMask = abs(latitude) / (PI * 0.5);
-            float broadFlow = snoise(
-                direction * 2.45
-                + vec3(time * 0.014, -time * 0.01, time * 0.018)
-            );
-            float fineFlow = snoise(
-                direction * 7.2
-                + vec3(-time * 0.032, time * 0.012, time * 0.024)
-            );
-            float band = sin(latitude * 18.0 + broadFlow * 2.4 + fineFlow * 0.55 + time * 0.045);
-            float storm = snoise(
-                direction * 4.3
-                + vec3(time * 0.025, time * 0.012, -time * 0.018)
-            );
-            float stormCell = smoothstep(0.34, 0.88, storm)
-                * (1.0 - smoothstep(0.72, 1.0, latitudeMask));
-
-            vec3 midnight = vec3(0.012, 0.028, 0.085);
-            vec3 bronze = vec3(0.58, 0.25, 0.055);
-            vec3 pearl = vec3(0.82, 0.76, 0.50);
-            vec3 deepTeal = vec3(0.012, 0.38, 0.46);
-            vec3 jade = vec3(0.035, 0.86, 0.66);
-
-            float brightBand = smoothstep(-0.30, 0.88, band);
-            vec3 color = mix(midnight, bronze, broadFlow * 0.5 + 0.5);
-            color = mix(color, pearl, brightBand * 0.48);
-            color = mix(color, deepTeal, smoothstep(0.06, 0.74, fineFlow) * 0.62);
-            color += jade * stormCell * 0.62;
-            color *= mix(1.0, 0.78, smoothstep(0.65, 1.0, latitudeMask));
-            return limitLuminance(color, 1.32);
+            float turbulence = snoise(direction * 3.2 + vec3(time * 0.02, 0.0, 0.0));
+            float band = sin(latitude * 16.0 + turbulence * 1.0);
+            vec3 pale = vec3(0.88, 0.80, 0.60);
+            vec3 gold = vec3(0.70, 0.58, 0.34);
+            vec3 color = mix(gold, pale, band * 0.5 + 0.5);
+            return limitLuminance(color, 1.10);
         }
 
-        vec3 vesperColor(vec3 p, vec3 seed, vec4 randomData, float time) {
+        vec3 saturnRingColor(vec3 p, vec3 seed, vec4 randomData, float time) {
+            float ringRadius = length(p.xz);
+            float lane = sin(ringRadius * 30.0 + randomData.w * 6.0);
+            float fineLane = sin(ringRadius * 67.0);
+            vec3 gold = vec3(0.80, 0.68, 0.42);
+            vec3 pale = vec3(0.93, 0.87, 0.71);
+            vec3 dark = vec3(0.45, 0.36, 0.20);
+            vec3 color = mix(dark, gold, lane * 0.5 + 0.5);
+            color = mix(color, pale, smoothstep(0.5, 0.9, fineLane) * 0.3);
+            return limitLuminance(color, 1.0);
+        }
+
+        vec3 uranusColor(vec3 p, vec3 seed, vec4 randomData, float time) {
             vec3 direction = safeNormalize(seed);
-            float facet = floor((snoise(direction * 4.7) * 0.5 + 0.5) * 7.0) / 7.0;
-            float polar = smoothstep(0.48, 0.96, abs(direction.y));
-            float seamNoise = abs(snoise(direction * 10.0 + vec3(0.0, time * 0.025, 0.0)));
-            float seam = 1.0 - smoothstep(0.025, 0.14, seamNoise);
-            vec3 night = vec3(0.018, 0.006, 0.12);
-            vec3 violet = vec3(0.45, 0.045, 0.92);
-            vec3 amethyst = vec3(0.98, 0.18, 1.38);
-            vec3 cyan = vec3(0.03, 1.08, 1.48);
-            vec3 color = mix(night, violet, facet);
-            color = mix(color, amethyst, smoothstep(0.60, 0.96, facet) * 0.72);
-            color += cyan * seam * (0.38 + polar * 1.15);
-            color += cyan * pow(polar, 5.0) * 0.50;
-            return limitLuminance(color, 1.56);
+            float subtle = snoise(direction * 2.5 + vec3(0.0, time * 0.01, 0.0));
+            vec3 pale = vec3(0.55, 0.85, 0.86);
+            vec3 deep = vec3(0.28, 0.58, 0.62);
+            vec3 color = mix(deep, pale, subtle * 0.5 + 0.5);
+            return limitLuminance(color, 1.0);
+        }
+
+        vec3 neptuneColor(vec3 p, vec3 seed, vec4 randomData, float time) {
+            vec3 direction = safeNormalize(seed);
+            float latitude = asin(clamp(direction.y, -1.0, 1.0));
+            float turbulence = snoise(direction * 4.5 - vec3(time * 0.025, 0.0, 0.0));
+            float band = sin(latitude * 14.0 + turbulence * 1.1);
+            vec3 spotCenter = safeNormalize(vec3(-0.4, 0.25, 0.85));
+            float spotDist = distance(direction, spotCenter);
+            float spot = smoothstep(0.28, 0.0, spotDist);
+            float streakNoise = snoise(direction * 7.0 + vec3(time * 0.04, 0.0, 0.0));
+            vec3 deepBlue = vec3(0.04, 0.10, 0.42);
+            vec3 lightBlue = vec3(0.10, 0.30, 0.72);
+            vec3 streak = vec3(0.75, 0.82, 0.92);
+            vec3 darkSpot = vec3(0.03, 0.05, 0.20);
+            vec3 color = mix(deepBlue, lightBlue, band * 0.5 + 0.5);
+            color = mix(color, streak, smoothstep(0.5, 0.85, streakNoise) * 0.25);
+            color = mix(color, darkSpot, spot * 0.7);
+            return limitLuminance(color, 1.10);
         }
 
         vec3 planetColor(
@@ -957,10 +1027,18 @@
             float kind,
             float time
         ) {
-            if (preset < 0.5) return aetheraColor(p, seed, randomData, time);
-            if (preset < 1.5) return pyraColor(p, seed, randomData, time);
-            if (preset < 2.5) return orisonColor(p, seed, randomData, kind, time);
-            return vesperColor(p, seed, randomData, time);
+            if (preset < 0.5) return mercuryColor(p, seed, randomData, time);
+            if (preset < 1.5) return venusColor(p, seed, randomData, time);
+            if (preset < 2.5) return earthColor(p, seed, randomData, time);
+            if (preset < 3.5) return marsColor(p, seed, randomData, time);
+            if (preset < 4.5) return jupiterColor(p, seed, randomData, time);
+            if (preset < 5.5) {
+                return kind > 0.5
+                    ? saturnRingColor(p, seed, randomData, time)
+                    : saturnBodyColor(p, seed, randomData, time);
+            }
+            if (preset < 6.5) return uranusColor(p, seed, randomData, time);
+            return neptuneColor(p, seed, randomData, time);
         }
     `;
 
@@ -1335,8 +1413,8 @@
                 seed * 2.08
             );
 
-            float fromRing = isPreset(uFromPreset, 2.0) * step(0.5, aKind);
-            float toRing = isPreset(uToPreset, 2.0) * step(0.5, aKind);
+            float fromRing = isPreset(uFromPreset, 5.0) * step(0.5, aKind);
+            float toRing = isPreset(uToPreset, 5.0) * step(0.5, aKind);
             vec3 fromMatter = mix(fromSurface * mix(0.54, 1.0, aLayer), fromSurface, fromRing);
             vec3 toMatter = mix(toSurface * mix(0.54, 1.0, aLayer), toSurface, toRing);
 
@@ -1494,8 +1572,8 @@
                 vec3 seed = safeNormalize(position);
                 vec3 fromSurface = planetPosition(uFromPreset, seed, aRandom, aKind, uTime);
                 vec3 toSurface = planetPosition(uToPreset, seed, aRandom, aKind, uTime);
-                float fromRing = isPreset(uFromPreset, 2.0) * step(0.5, aKind);
-                float toRing = isPreset(uToPreset, 2.0) * step(0.5, aKind);
+                float fromRing = isPreset(uFromPreset, 5.0) * step(0.5, aKind);
+                float toRing = isPreset(uToPreset, 5.0) * step(0.5, aKind);
                 vec3 fromMatter = mix(fromSurface * mix(0.72, 1.0, aLayer), fromSurface, fromRing);
                 vec3 toMatter = mix(toSurface * mix(0.72, 1.0, aLayer), toSurface, toRing);
 
@@ -1689,10 +1767,14 @@
             varying float vFront;
 
             vec3 atmosphereColor(float preset) {
-                if (preset < 0.5) return vec3(0.055, 0.42, 0.72);
-                if (preset < 1.5) return vec3(0.72, 0.10, 0.018);
-                if (preset < 2.5) return vec3(0.035, 0.40, 0.36);
-                return vec3(0.30, 0.08, 0.68);
+                if (preset < 0.5) return vec3(0.35, 0.32, 0.29);
+                if (preset < 1.5) return vec3(0.85, 0.72, 0.40);
+                if (preset < 2.5) return vec3(0.10, 0.45, 0.85);
+                if (preset < 3.5) return vec3(0.55, 0.30, 0.18);
+                if (preset < 4.5) return vec3(0.60, 0.42, 0.22);
+                if (preset < 5.5) return vec3(0.65, 0.55, 0.34);
+                if (preset < 6.5) return vec3(0.40, 0.75, 0.78);
+                return vec3(0.10, 0.25, 0.70);
             }
 
             void main() {
@@ -1771,12 +1853,12 @@
                 float gaps = smoothstep(-0.50, 0.16, breakNoise + lane * 0.28);
                 float edge = smoothstep(2.16, 2.31, radius) * (1.0 - smoothstep(3.48, 3.68, radius));
 
-                vec3 gold = vec3(0.92, 0.49, 0.10);
-                vec3 ice = vec3(0.035, 0.73, 0.65);
-                vec3 violet = vec3(0.34, 0.055, 0.55);
+                vec3 gold = vec3(0.86, 0.66, 0.32);
+                vec3 ice = vec3(0.90, 0.83, 0.60);
+                vec3 shadow = vec3(0.32, 0.24, 0.12);
                 vec3 color = mix(gold, ice, lane * 0.5 + 0.5);
-                color = mix(color, violet, smoothstep(0.72, 0.98, fineLane) * 0.40);
-                color += vec3(0.34, 0.31, 0.19) * abs(fineLane) * 0.08;
+                color = mix(color, shadow, smoothstep(0.72, 0.98, fineLane) * 0.40);
+                color += vec3(0.30, 0.27, 0.16) * abs(fineLane) * 0.08;
 
                 float alpha = edge * gaps * (0.115 + abs(lane) * 0.145 + abs(fineLane) * 0.060);
                 alpha *= uOpacity;
@@ -2107,10 +2189,10 @@
         }
 
         const fromHasRing = transitionState.active
-            ? Number(transitionState.from === 2)
-            : Number(transitionState.current === 2);
+            ? Number(transitionState.from === 5)
+            : Number(transitionState.current === 5);
         const toHasRing = transitionState.active
-            ? Number(transitionState.to === 2)
+            ? Number(transitionState.to === 5)
             : fromHasRing;
         const ringMorph = transitionState.active
             ? smootherStep(transitionState.eased)
